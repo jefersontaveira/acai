@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Só Se For Açaí | Pedidos Online</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <img src="./img/logo.jpeg" alt="Só Se For Açaí" class="logo">
+    </header>
+
+    <main id="app">
+        <div id="toast" class="toast hidden"></div>
+        
+        <section id="step-1" class="step active">
+            <div class="step-header">
+                <h2>O MELHOR CREME DE NINHO DA CIDADE</h2>
+                <p>Escolha o tamanho do seu açaí:</p>
+            </div>
+            <div class="options-grid">
+                <button class="option-card" onclick="selectSize('300ml', 15)">
+                    <span class="size">300 ML</span>
+                    <span class="price">R$ 15,00</span>
+                </button>
+                <button class="option-card" onclick="selectSize('500ml', 20)">
+                    <span class="size">500 ML</span>
+                    <span class="price">R$ 20,00</span>
+                </button>
+                <button class="option-card" onclick="selectSize('700ml', 30)">
+                    <span class="size">700 ML</span>
+                    <span class="price">R$ 30,00</span>
+                </button>
+                <button class="option-card" onclick="selectSize('900ml', 40)">
+                    <span class="size">900 ML</span>
+                    <span class="price">R$ 40,00</span>
+                </button>
+            </div>
+        </section>
+
+        <section id="step-2" class="step">
+            <div class="step-header">
+                <h2>Monte seu Açaí</h2>
+                <div id="selection-counter" class="counter">0/0 Selecionados</div>
+            </div>
+            
+            <div class="selection-container">
+                <h3>Cremes</h3>
+                <div id="list-cremes" class="items-list"></div>
+
+                <h3>Acompanhamentos e Frutas</h3>
+                <div id="list-acompanhamentos" class="items-list"></div>
+            </div>
+        </section>
+
+        <section id="step-3" class="step">
+            <div class="step-header">
+                <h2>Finalizar Pedido</h2>
+            </div>
+            <form id="form-checkout">
+                <input type="text" id="nome" placeholder="Seu Nome" required>
+                
+                <div class="address-grid">
+                    <input type="text" id="rua" placeholder="Rua / Avenida" required>
+                    <input type="text" id="numero" placeholder="Nº" required>
+                </div>
+                <input type="text" id="bairro" placeholder="Bairro" required>
+                <input type="text" id="complemento" placeholder="Complemento / Referência">
+
+                <textarea id="observacoes" placeholder="Alguma observação? (Ex: sem granola, mandar colher...)"></textarea>
+
+                <select id="pagamento" required onchange="toggleTroco()">
+                    <option value="" disabled selected>Forma de Pagamento</option>
+                    <option value="Pix">Pix</option>
+                    <option value="Cartão">Cartão (Levamos a máquina)</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                </select>
+
+                <div id="campo-troco" class="hidden-field">
+                    <input type="text" id="troco" placeholder="Troco para quanto?">
+                </div>
+            </form>
+        </section>
+
+        <section id="step-4" class="step">
+            <div class="step-header">
+                <h2>Confira seu Pedido</h2>
+                <p>Veja se está tudo certinho antes de enviar:</p>
+            </div>
+            
+            <div id="resumo-container" class="resumo-box">
+                </div>
+        </section>
+
+    </main>
+
+    <footer id="bottom-nav" class="hidden">
+        <button id="btn-back" onclick="prevStep()" class="btn-secondary">Voltar</button>
+        <button id="btn-next" onclick="nextStep()" class="btn-primary">Próximo</button>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
