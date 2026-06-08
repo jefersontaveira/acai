@@ -149,7 +149,7 @@ function finalizarPedido() {
                 `*Endereço:* ${enderecoCompleto}${textoObs}%0A%0A` + // Obs incluída aqui
                 `${detalhesPagamento}`;
 
-    const phone = "5585997064094";
+    const phone = "5585981311975";
     window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
 }
 
